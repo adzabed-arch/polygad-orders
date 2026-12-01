@@ -76,7 +76,7 @@ tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 40%,transparent)}
 <div id="toast" class="hide"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const SUPABASE_URL="https://jmrqycgvsefnbiamrjgz.supabase.co",SUPABASE_KEY="sb_publishable_lZS67jPp5q4nBZoVPoaxTA_Ef-lHfna";
+const SUPABASE_URL="https://jmrqycgvsefnbiamrjgz.supabase.co/rest/v1/",SUPABASE_KEY="sb_publishable_lZS67jPp5q4nBZoVPoaxTA_Ef-lHfna";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),TB="records",subs=[];
 const mk=rows=>(rows||[]).map(r=>({id:r.id,data:()=>r.data}));
 const dbShim={collection(c){return{
