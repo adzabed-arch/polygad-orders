@@ -77,7 +77,7 @@ tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 40%,transparent)}
 <script>window.addEventListener("error",e=>{const d=document.createElement("div");d.style.cssText="background:#d4203f;color:#fff;padding:10px;font:14px system-ui;position:sticky;top:0;z-index:99";d.textContent="Page error: "+e.message+" (line "+e.lineno+")";(document.body||document.documentElement).prepend(d)})</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const SUPABASE_URL="PASTE_YOUR_PROJECT_URL_HERE",SUPABASE_KEY="PASTE_YOUR_ANON_PUBLIC_KEY_HERE";
+const SUPABASE_URL="https://jmrqycgvsefnbiamrjgz.supabase.co/rest/v1/",SUPABASE_KEY="sb_publishable_lZS67jPp5q4nBZoVPoaxTA_Ef-lHfna";
 if(typeof supabase==="undefined")throw new Error("The Supabase library could not load. Check your internet connection.");
 if(!/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(SUPABASE_URL))throw new Error("The Supabase Project URL (the line starting const SUPABASE_URL) is missing or wrong. It must look like https://abcdefgh.supabase.co");
 if(SUPABASE_KEY.length<20||/PASTE/.test(SUPABASE_KEY))throw new Error("The Supabase anon key (the line starting const SUPABASE_URL) is missing or wrong.");
