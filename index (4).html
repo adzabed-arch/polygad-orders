@@ -249,7 +249,7 @@ if(p.status!=="approved"){await sb.auth.signOut();return"Your account is not act
 enter(p,fresh);return""}
 $("li").onclick=async()=>{const u=$("lu").value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,"");$("le").style.color="var(--er)";if(!u){$("le").textContent="Enter your username.";return}
 $("le").textContent="Signing in...";const {data,error}=await sb.auth.signInWithPassword({email:u+"@polygad.app",password:$("lp").value});
-if(error){$("le").textContent="Wrong username or password.";return}
+if(error){$("le").textContent=/fetch|network|load failed/i.test(error.message)?"Cannot reach Supabase ("+error.message+"). Check your internet, or the Supabase project may be paused.":"Wrong username or password.";return}
 $("lp").value="";$("le").textContent=await afterAuth(data.user,true)};
 $("lp").onkeydown=e=>{if(e.key==="Enter")$("li").click()};
 $("gr").onclick=()=>{$("lbox").classList.add("hide");$("rbox").classList.remove("hide")};
@@ -258,7 +258,7 @@ $("rs2").onclick=async()=>{const nm=$("rn").value.trim(),un=$("ru").value.trim()
 if(!nm||!/^[a-z0-9._-]{3,}$/.test(un)||pw.length<6){re.textContent="Enter your full name, a username (3 or more letters or numbers, no spaces) and a password of at least 6 characters.";return}
 if(["sales","production","management"].includes(un)){re.textContent="That username is reserved. Choose another.";return}
 re.textContent="Registering...";const {data,error}=await sb.auth.signUp({email:un+"@polygad.app",password:pw});
-if(error){re.textContent=/registered|exists/i.test(error.message)?"That username is already taken.":"Could not register: "+error.message;return}
+if(error){re.textContent=/registered|exists/i.test(error.message)?"That username is already taken.":/fetch|network|load failed/i.test(error.message)?"Cannot reach Supabase ("+error.message+"). Check your internet, or the Supabase project may be paused.":"Could not register: "+error.message;return}
 if(!data.session){re.textContent="Registration is not fully switched on. Please tell the administrator to turn off Confirm email in Supabase.";return}
 const x=await sb.from(TB).insert({collection:"users",id:data.user.id,data:{name:nm,username:un,role:$("rr").value,status:"pending",t:new Date().toISOString()}});
 await sb.auth.signOut();
