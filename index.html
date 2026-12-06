@@ -74,6 +74,7 @@ tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 40%,transparent)}
 <dialog id="ad" style="border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);max-width:360px;width:88%"><p id="ah" style="margin-top:0"></p><input id="ai" class="hide"><p style="margin-bottom:0"><button id="ao">OK</button> <button class="s" id="ac">Cancel</button></p></dialog>
 <dialog id="pe" style="border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);max-width:360px;width:88%"><h2 id="peh" style="margin-top:0"></h2><p class="nt" id="pen"></p><div class="g" style="grid-template-columns:1fr"><div><label>Exact weight produced (kg)</label><input id="pek" type="number" step="0.01"></div><div><label id="pel">Number of rolls produced</label><input id="pec" type="number"></div></div><p style="margin-bottom:0"><button id="peo">Save</button> <button class="s" id="pex">Cancel</button></p></dialog>
 <div id="toast" class="hide"></div>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1b3a9e"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PolyGad Orders"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>window.addEventListener("error",e=>{const d=document.createElement("div");d.style.cssText="background:#d4203f;color:#fff;padding:10px;font:14px system-ui;position:sticky;top:0;z-index:99";d.textContent="Page error: "+e.message+" (line "+e.lineno+")";(document.body||document.documentElement).prepend(d)})</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -274,5 +275,6 @@ sub("customers",x=>{custs={};x.forEach(d=>custs[d.id]=d)});
 sub("orders",x=>orders=x);sub("requests",x=>reqs=x);sub("audit",x=>audit=x);sub("users",x=>users=x);render();
 sb.channel("rt").on("postgres_changes",{event:"*",schema:"public",table:"records"},()=>subs.forEach(f=>f())).subscribe();
 setInterval(()=>subs.forEach(f=>f()),30000)}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 (async()=>{const {data}=await sb.auth.getSession();if(data&&data.session){const m=await afterAuth(data.session.user,false);if(m)$("le").textContent=m}})();
 </script></body></html>
